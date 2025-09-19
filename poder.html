@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#2c5aa0">
+    <title>Poder Social - Transforme Sua Influência e Comunicação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            touch-action: manipulation;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .logo-content {
+            text-align: center;
+        }
+
+        .brain-icon {
+            font-size: 2rem;
+            color: #2c5aa0;
+            margin-bottom: 5px;
+        }
+
+        .logo-text {
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            line-height: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .ebooks-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .ebook-mini {
+            width: 110px;
+            height: 150px;
+            background: linear-gradient(45deg, #ffffff, #f0f5ff);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c5aa0;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid rgba(44, 90, 160, 0.1);
+            padding: 10px;
+        }
+
+        .ebook-mini:nth-child(2) {
+            transform: rotate(1deg);
+        }
+
+        .ebook-mini:nth-child(3) {
+            transform: rotate(-1deg);
+        }
+
+        .ebook-mini:nth-child(4) {
+            transform: rotate(2deg);
+        }
+
+        .ebook-mini:nth-child(5) {
+            transform: rotate(-1.5deg);
+        }
+
+        .ebook-mini:nth-child(6) {
+            transform: rotate(0.5deg);
+        }
+
+        .ebook-mini:nth-child(7) {
+            transform: rotate(-0.8deg);
+        }
+
+        .ebook-mini:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+            background: #ffffff;
+        }
+
+        .cta-button {
+            background: white;
+            color: #2c5aa0;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 20px 10px;
+            box-shadow: 0 8px 25px rgba(255,255,255,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,255,255,0.3);
+            background: #f0f5ff;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            animation: none;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: #2c5aa0;
+        }
+
+        /* Products Section */
+        .products {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #2c5aa0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(44, 90, 160, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(44, 90, 160, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(44, 90, 160, 0.2);
+            border-color: #2c5aa0;
+        }
+
+        .product-image {
+            width: 150px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c5aa0;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(44, 90, 160, 0.2);
+            background: linear-gradient(45deg, #ffffff, #f0f5ff);
+            border: 2px solid rgba(44, 90, 160, 0.1);
+            padding: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2c5aa0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .product-card p {
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .buy-button {
+            background: linear-gradient(45deg, #2c5aa0, #1e3a5f);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .buy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 90, 160, 0.3);
+        }
+
+        /* Bundle Section */
+        .bundle {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .bundle h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .bundle-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .bundle-price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .savings {
+            background: white;
+            color: #2c5aa0;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .features li:before {
+            content: "🧠 ";
+            margin-right: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile First - Otimização para celular */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+                min-height: 100vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.2;
+                margin-bottom: 15px;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 30px;
+                padding: 0 10px;
+            }
+            
+            .ebooks-showcase {
+                gap: 8px;
+                margin: 30px 0;
+                padding: 0 10px;
+            }
+            
+            .ebook-mini {
+                width: 80px;
+                height: 110px;
+                font-size: 0.6rem;
+                padding: 8px;
+                line-height: 1.1;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 0 10px;
+            }
+
+            .product-card {
+                padding: 25px 20px;
+                margin: 0 5px;
+            }
+
+            .product-image {
+                width: 130px;
+                height: 170px;
+                font-size: 0.9rem;
+                padding: 12px;
+            }
+
+            .product-card h3 {
+                font-size: 1.3rem;
+                line-height: 1.3;
+                margin-bottom: 12px;
+            }
+
+            .product-card p {
+                font-size: 0.95rem;
+                line-height: 1.5;
+                margin-bottom: 18px;
+            }
+
+            .product-price {
+                font-size: 1.6rem;
+                margin-bottom: 15px;
+            }
+
+            .old-price {
+                font-size: 1.1rem;
+            }
+
+            .buy-button {
+                padding: 14px 25px;
+                font-size: 1.1rem;
+                border-radius: 30px;
+            }
+
+            .logo {
+                width: 90px;
+                height: 90px;
+                margin-bottom: 25px;
+            }
+
+            .logo-text {
+                font-size: 0.65rem;
+            }
+
+            .cta-button {
+                padding: 14px 30px;
+                font-size: 1.1rem;
+                margin: 15px 8px;
+                border-radius: 30px;
+            }
+
+            .products h2 {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+                padding: 0 20px;
+                line-height: 1.2;
+            }
+
+            .bundle {
+                padding: 60px 0;
+            }
+
+            .bundle h2 {
+                font-size: 2rem;
+                margin-bottom: 25px;
+                padding: 0 20px;
+                line-height: 1.2;
+            }
+
+            .bundle-card {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+
+            .bundle-price {
+                font-size: 2.5rem;
+                margin: 15px 0;
+            }
+
+            .savings {
+                padding: 8px 16px;
+                font-size: 0.95rem;
+                margin: 15px 0;
+            }
+
+            .features {
+                margin: 25px 0;
+                padding-left: 10px;
+            }
+
+            .features li {
+                padding: 6px 0;
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            /* Otimização para toque */
+            .buy-button, .cta-button {
+                min-height: 48px;
+                touch-action: manipulation;
+            }
+
+            /* Melhoria na área de toque dos ebooks mini */
+            .ebook-mini {
+                min-height: 110px;
+                touch-action: manipulation;
+            }
+        }
+
+        /* Específico para telas muito pequenas (iPhone SE, etc) */
+        @media (max-width: 375px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .ebook-mini {
+                width: 70px;
+                height: 95px;
+                font-size: 0.55rem;
+            }
+
+            .product-image {
+                width: 120px;
+                height: 160px;
+            }
+
+            .bundle-price {
+                font-size: 2.2rem;
+            }
+
+            .products h2, .bundle h2 {
+                font-size: 1.8rem;
+            }
+    
+        }
+
+        /* garante que a imagem não vaze do card */
+.product-image {
+    overflow: hidden;
+}
+
+/* adapta a capa ao espaço do card sem distorcer */
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px; /* combinando com o card */
+}
+
+/* logo */
+.logo-content img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px; /* combinando com o card */
+}
+
+/* ebook-mini */
+.ebook-mini {
+    overflow: hidden;
+}
+
+/* adapta a capa ao espaço do card sem distorcer */
+.ebook-mini img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px; /* combinando com o card */
+}
+
+/* aaa*/
+.ebooks-showcase {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* espaço entre os livros */
+    flex-wrap: wrap;
+}
+
+.ebook-mini {
+    width: 160px;   /* largura do retângulo */
+    height: 240px;  /* altura do retângulo */
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.ebook-mini img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* mantém proporção dentro do retângulo */
+}
+
+.ebook-mini:hover {
+    transform: scale(1.05); /* zoom no card */
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-content">
+                    <img src="logologo.png">
+                </div>
+            </div>
+            
+            <h1>Domine a Arte da Influência</h1>
+            <p>Descubra os segredos da psicologia humana e comunicação persuasiva que vão transformar suas relações pessoais e profissionais para sempre</p>
+            
+            <div class="ebooks-showcase">
+                <div class="ebook-mini"><img src="90s.png"></div>
+                <div class="ebook-mini"><img src="amg.png"></div>
+                <div class="ebook-mini"><img src="Diabo.png"></div>
+                <div class="ebook-mini"><img src="maestria.png"></div>
+                <div class="ebook-mini"><img src="Pscicologia.png"></div>
+                <div class="ebook-mini"><img src="Lei48.png"></div>
+            </div>
+            
+            <a href="#produtos" class="cta-button">Ver Todos os Ebooks</a>
+            <a href="#pacote" class="cta-button secondary">Pacote Completo</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produtos">
+        <div class="container">
+            <h2>Nossa Coleção Transformadora</h2>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="90s.png">
+                    </div>
+                    <h3>Como Fazer Alguém Gostar de Você em 90 Segundos</h3>
+                    <p>Técnicas comprovadas para criar conexões instantâneas e deixar uma primeira impressão marcante. Domine a arte do carisma em minutos.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 37,90</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('90-segundos')">Comprar Agora</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="amg.png">
+                    </div>
+                    <h3>Como Fazer Amigos e Influenciar Pessoas</h3>
+                    <p>O clássico atemporal da comunicação humana. Aprenda a construir relacionamentos duradouros e influenciar pessoas de forma positiva.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 39,90</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('amigos-influencia')">Comprar Agora</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Diabo.png">
+                    </div>
+                    <h3>Mais Esperto que o Diabo</h3>
+                    <p>Descubra os segredos para superar a procrastinação, vencer o medo e tomar o controle total da sua vida. Uma obra revolucionária.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 41,90</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('esperto-diabo')">Comprar Agora</button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="maestria.png">
+                    </div>
+                    <h3>Maestria e Domínio</h3>
+                    <p>O caminho para a excelência em qualquer área da vida. Aprenda como desenvolver habilidades extraordinárias e alcançar a maestria.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 37,90</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('maestria')">Comprar Agora</button>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Pscicologia.png">
+                    </div>
+                    <h3>Psicologia Sombria</h3>
+                    <p>Entenda as táticas de manipulação e persuasão para se proteger delas. Conheça o lado sombrio da mente humana para sua própria defesa.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 47,90</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('psicologia-sombria')">Comprar Agora</button>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Arte.png">
+                    </div>
+                    <h3>A Arte de Mentir Falando a Verdade</h3>
+                    <p>Domine a comunicação estratégica e aprenda a usar a verdade de forma inteligente. Uma habilidade essencial para negociações e relacionamentos.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 34,90</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('arte-mentir')">Comprar Agora</button>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                         <img src="Lei48.png">
+                    </div>
+                    <h3>As 48 Leis Supremas</h3>
+                    <p>As estratégias de poder mais eficazes da história. Aprenda as leis que governam o poder e a influência em todas as áreas da vida.</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 55,00</span>
+                        R$ 17,90
+                    </div>
+                    <button class="buy-button" onclick="comprar('48-leis')">Comprar Agora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundle Section -->
+    <section class="bundle" id="pacote">
+        <div class="container">
+            <h2>🔥 Oferta Especial - Coleção Completa</h2>
+            
+            <div class="bundle-card">
+                <h3>Todos os 7 Ebooks + Bônus Exclusivos</h3>
+                <div class="bundle-price">R$ 97,90</div>
+                <div class="savings">Economize R$ 111,40!</div>
+                
+                <ul class="features">
+                    <li>Como Fazer Alguém Gostar de Você em 90 Segundos</li>
+                    <li>Como Fazer Amigos e Influenciar Pessoas</li>
+                    <li>Mais Esperto que o Diabo</li>
+                    <li>Maestria e Domínio</li>
+                    <li>Psicologia Sombria</li>
+                    <li>A Arte de Mentir Falando a Verdade</li>
+                    <li>As 48 Leis Supremas</li>
+                    <li><strong>BÔNUS:</strong> Guia Prático de Comunicação Não-Verbal</li>
+                    <li><strong>BÔNUS:</strong> 50 Gatilhos Mentais Poderosos</li>
+                    <li><strong>BÔNUS:</strong> Acesso ao Grupo VIP no Telegram</li>
+                </ul>
+                
+                <button class="cta-button" onclick="comprar('pacote-completo')" style="animation: pulse 2s infinite;">
+                    🚀 Quero a Coleção Completa
+                </button>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem;">
+                    ⏰ Oferta por tempo limitado - Apenas para os primeiros 100 clientes!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function comprar(produto) {
+            // Integração com plataforma de pagamento
+            const urls = {
+                '90-segundos': 'https://pay.kiwify.com.br/xHVEUpm',
+                'amigos-influencia': 'https://pay.kiwify.com.br/9EhDkbM',
+                'esperto-diabo': 'https://pay.kiwify.com.br/Qs5gCuL',
+                'maestria': 'https://pay.kiwify.com.br/ygzeauJ',
+                'psicologia-sombria': 'https://pay.kiwify.com.br/8P24j1H',
+                'arte-mentir': 'https://pay.kiwify.com.br/PGfugSQ',
+                '48-leis': 'https://pay.kiwify.com.br/c7koZjt',
+                'pacote-completo': 'https://seu-link-pacote-completo.com'
+            };
+            
+            if (urls[produto]) {
+                window.open(urls[produto], '_blank');
+            } else {
+                alert('🧠 Em breve! Cadastre-se para ser notificado quando estiver disponível.');
+            }
+        }
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animação ao scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.product-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        document.querySelectorAll('.product-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'all 0.6s ease';
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
